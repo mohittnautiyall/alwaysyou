@@ -130,9 +130,10 @@
     .loader-flower, .loader-line::after { animation-duration: 3.6s; }
   }
   #stage {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     height: 100dvh;
     background: #020103;
     overflow: hidden;
@@ -183,27 +184,6 @@
     display: block;
   }
   #hudCanvas { pointer-events: none; z-index: 2; }
-
-  /* Crisp Anamorphic Cinema Letterbox Bars */
-  .cinema-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: clamp(34px, 6.8vh, 64px);
-    background: #020103;
-    z-index: 4;
-    pointer-events: none;
-  }
-  .cinema-bar.top {
-    top: 0;
-    border-bottom: 1px solid rgba(255, 210, 224, 0.08);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
-  }
-  .cinema-bar.bottom {
-    bottom: 0;
-    border-top: 1px solid rgba(255, 210, 224, 0.08);
-    box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.72);
-  }
 
   /* Opening & Chapter Title Cards (Clean, Centered Cinema Typography) */
   #titleOverlay {
@@ -268,7 +248,7 @@
     z-index: 7;
     padding: 6px 22px;
     border-radius: 14px;
-    background: radial-gradient(ellipse at center, rgba(6, 2, 5, 0.56) 0%, rgba(6, 2, 5, 0) 100%);
+    background: transparent;
     font-family: var(--serif);
     font-style: italic;
     font-size: clamp(15px, 1.9vw, 21px);
@@ -349,9 +329,6 @@
 <div id="stage">
   <canvas id="glCanvas"></canvas>
   <canvas id="hudCanvas"></canvas>
-  <div class="cinema-bar top"></div>
-  <div class="cinema-bar bottom"></div>
-
   <div id="titleOverlay">
     <div class="card-eyebrow" id="cardEyebrow">A ROMANTIC SHORT FILM</div>
     <div class="card-heading" id="cardHeading">Forever In Bloom</div>
